@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #050505;
+    color: #f4f4f1;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #e7ff5a;
+    color: #050505;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-ultra text-accent;
+  }
+  .display-1 {
+    @apply font-display text-5xl leading-[0.95] sm:text-6xl md:text-7xl lg:text-8xl;
+  }
+  .display-2 {
+    @apply font-display text-4xl leading-[0.95] sm:text-5xl md:text-6xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-none px-6 py-3.5 text-[12px] font-semibold uppercase tracking-ultra transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink-950 hover:bg-bone hover:shadow-cta;
+  }
+  .btn-outline {
+    @apply btn border border-ink-500/70 text-bone hover:border-bone hover:bg-bone hover:text-ink-950;
+  }
+  .btn-ghost {
+    @apply btn text-bone/80 hover:text-bone;
+  }
+  .badge {
+    @apply inline-flex items-center gap-2 border border-accent/40 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-ultra text-accent;
+  }
+  .hr-line {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-ink-500/40 to-transparent;
+  }
+}
+
+/* Subtle animated underline for nav */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 0;
+  background: #e7ff5a;
+  transition: width 220ms ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-current='page']::after {
+  width: 100%;
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 280ms ease, border-color 280ms ease, background 280ms ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
